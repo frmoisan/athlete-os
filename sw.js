@@ -3,13 +3,10 @@
 // soon as you are online; cached copy when the network is down or too slow.
 // fonts/ and icons/: cached copy first (they never change).
 // Bump VERSION only if you change this file's logic or replace a font/icon.
-const VERSION = 'athlete-os-v2';
+const VERSION = 'athlete-os-v3';
 const SHELL = [
   './', 'index.html', 'program.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
-  'fonts/chakra-petch-latin-400-normal.woff2',
-  'fonts/chakra-petch-latin-600-normal.woff2',
-  'fonts/chakra-petch-latin-700-normal.woff2',
   'fonts/jetbrains-mono-latin-wght-normal.woff2'
 ];
 const NETWORK_TIMEOUT_MS = 3500;

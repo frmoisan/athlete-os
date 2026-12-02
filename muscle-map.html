@@ -7,9 +7,6 @@
 <meta name="theme-color" content="#000000">
 <style>
 /* Same local font files as the app, so this page works offline. */
-@font-face { font-family: 'Chakra Petch'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/chakra-petch-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Chakra Petch'; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/chakra-petch-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: 'Chakra Petch'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/chakra-petch-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; font-style: normal; font-display: swap; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations'), url(fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); }
 :root {
   /* Layout: combined body map + readout first, then one small map per day, then the sets table.
@@ -23,12 +20,12 @@
   --idle: #2c2750;
   --ink: #eceaff;
   --mute: #9a95c4;
-  --accent: #ff2bd6;
-  --d1: #ff4d6d;
-  --d2: #ffb000;
-  --d3: #c6ff3d;
-  --d4: #00d9ff;
-  --display: "Chakra Petch", "Trebuchet MS", "Segoe UI", sans-serif;
+  --accent: #d98cf5;
+  --d1: #ff7b72;
+  --d2: #ffa657;
+  --d3: #e6c85a;
+  --d4: #5fd6a0;
+  --display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
@@ -38,9 +35,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--d
 .wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 36px; }
 header { display: flex; flex-direction: column; gap: 12px; }
 .back { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
-  color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 12px; font-weight: 700; }
 .back:active { color: var(--d4); }
-.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.eyebrow { font-family: var(--mono); font-size: 12px; color: var(--mute); }
 h1 { margin: 0; font-size: clamp(30px, 7vw, 44px); line-height: 1.05; font-weight: 700; text-wrap: balance; }
 h2 { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 h3 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 600; }
@@ -52,14 +49,14 @@ section { display: flex; flex-direction: column; gap: 16px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; display: inline-block; }
-.new { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--accent); border-radius: 4px; background: rgba(255,43,214,0.13); padding: 0 4px; margin-left: 4px; white-space: nowrap; }
+.new { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--accent); border-radius: 4px; background: rgba(217,140,245,0.15); padding: 0 4px; margin-left: 4px; white-space: nowrap; }
 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
 .combo { display: grid; grid-template-columns: 1fr; gap: 18px; }
 @media (min-width: 760px) { .combo { grid-template-columns: 1.25fr 1fr; align-items: start; } }
 .bodies { display: flex; gap: 8px; justify-content: center; }
 .bodies figure { margin: 0; flex: 1 1 0; max-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
-.bodies figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.bodies figcaption { font-family: var(--mono); font-size: 11px; color: var(--mute); }
 svg.body { display: block; width: 100%; height: auto; }
 .base { fill: var(--body); stroke: var(--outline); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
 .dl { fill: none; stroke: var(--outline); stroke-width: 1; stroke-linecap: round; pointer-events: none; }
@@ -69,7 +66,7 @@ svg.body { display: block; width: 100%; height: auto; }
 .abline { stroke: var(--panel); stroke-width: 1.5; pointer-events: none; }
 
 .readout { display: flex; flex-direction: column; gap: 12px; }
-.readout .k { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.readout .k { font-family: var(--mono); font-size: 11px; color: var(--mute); }
 .readout .total { font-family: var(--mono); font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .readout ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .readout li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; align-items: start; }
@@ -82,14 +79,14 @@ svg.body { display: block; width: 100%; height: auto; }
 .day { display: flex; flex-direction: column; gap: 12px; }
 .day-head { display: flex; align-items: center; gap: 10px; padding-right: 14px; }
 .day-head .sw { width: 14px; height: 14px; }
-.day-head small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.day-head small { display: block; font-family: var(--mono); font-size: 11px; color: var(--mute); }
 .day .bodies figure { max-width: 150px; }
 .day ul { margin: 0; padding-left: 18px; color: var(--mute); font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
 
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 700; }
+th { font-family: var(--mono); font-size: 11px; color: var(--mute); font-weight: 700; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.n .sw { width: 9px; height: 9px; margin-right: 6px; }
 td.z { color: var(--mute); }
@@ -109,7 +106,7 @@ tbody tr.on td { background: #1f1a3a; }
 .heads td:first-child { font-weight: 600; white-space: nowrap; }
 .heads tr { cursor: default; }
 .st { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
-.st.gap { color: var(--accent); border-radius: 4px; background: rgba(255,43,214,0.13); padding: 1px 6px; }
+.st.gap { color: var(--accent); border-radius: 4px; background: rgba(217,140,245,0.15); padding: 1px 6px; }
 footer { color: var(--mute); font-size: 14px; max-width: 65ch; }
 </style>
 </head>
@@ -181,13 +178,13 @@ const MAPS = {
     tableNote: "† No direct exercise. Front delts work during the 9 pressing and dip sets on Sunday. The lower back works statically during the swings on Friday, which is as much as your back rule allows.",
     foot: "The body drawings are simplified muscle regions, not exact anatomy. Set counts come from phase-4-2.json.",
     groups: [
-      { n: 1, dow: "Sunday", short: "Sun", title: "Upper Power", color: "#ff4d6d",
+      { n: 1, dow: "Sunday", short: "Sun", title: "Upper Power", color: "#ff7b72",
         ex: ["Incline DB Press", "Chest-Supported Machine Row", "Flat Dumbbell Press", "Parallel Bar Dips", "Seated DB Hammer Curls", "Lying DB Tricep Extensions", "Incline DB Curls", "Standing DB Lateral Raises", "Lying Leg Curls", "Seated DB Rear Delt Flyes", "Wide-Grip Lat Pulldown", "Ab Crunch Machine", "Machine Hip Thrust", "Standing DB Calf Raises", "Bike Intervals, 18 min"] },
-      { n: 2, dow: "Tuesday", short: "Tue", title: "Machine Lower", color: "#ffb000",
+      { n: 2, dow: "Tuesday", short: "Tue", title: "Machine Lower", color: "#ffa657",
         ex: ["Leg Press", "Lying Leg Curls", "Leg Extensions", "Machine Hip Thrust", "Seated Leg Curls", "Seated Hip Abductor", "Seated Hip Adductor", "Seated Calf Raises", "Easy bike, 15 min"] },
-      { n: 3, dow: "Wednesday", short: "Wed", title: "Upper Volume", color: "#c6ff3d",
+      { n: 3, dow: "Wednesday", short: "Wed", title: "Upper Volume", color: "#e6c85a",
         ex: ["Neutral (V-Bar) Lat Pulldown", "Chest-Supported DB Row", "DB Incline Fly", "Seated DB Lateral Raises", "Seated DB Rear Delt Flyes", "Machine Preacher Curls", "Seated Overhead DB Extension", "Bike Intervals, 18 min"] },
-      { n: 4, dow: "Friday", short: "Fri", title: "Metabolic Crucible", color: "#00d9ff",
+      { n: 4, dow: "Friday", short: "Fri", title: "Metabolic Crucible", color: "#5fd6a0",
         ex: ["Heavy DB Swings", "DB Reverse Lunges", "Leg Extensions", "Standing DB Calf Raises", "Single-Arm DB Suitcase Carries", "Mat Core Series", "Lean-Away DB Lateral Raise", "Easy bike, 15 min"] }
     ],
     muscles: [
@@ -239,11 +236,11 @@ const MAPS = {
     tip: "Tap or hover a muscle to see what it does on the bike.",
     foot: "The body drawings are simplified muscle regions, not exact anatomy.",
     groups: [
-      { n: 1, short: "Drive", title: "Main drivers", kick: "Do most of the work", color: "#ff4d6d",
+      { n: 1, short: "Drive", title: "Main drivers", kick: "Do most of the work", color: "#ff7b72",
         ex: ["Push the pedal from the top of the stroke to the bottom", "Work hardest in the six hard pushes"] },
-      { n: 2, short: "Assist", title: "Assisting", kick: "Help through the stroke", color: "#ffb000",
+      { n: 2, short: "Assist", title: "Assisting", kick: "Help through the stroke", color: "#ffa657",
         ex: ["Carry the pedal through the bottom of the stroke", "Pass the push from the leg to the pedal"] },
-      { n: 3, short: "Hold", title: "Holding you steady", kick: "Work without moving", color: "#00d9ff",
+      { n: 3, short: "Hold", title: "Holding you steady", kick: "Work without moving", color: "#5fd6a0",
         ex: ["Keep the hips still on the saddle", "Hold your forward lean and a light grip"] }
     ],
     muscles: [
@@ -266,13 +263,13 @@ const MAPS = {
     tip: "Tap or hover a muscle to see which moves use it.",
     foot: "The body drawings are simplified muscle regions, not exact anatomy.",
     groups: [
-      { n: 1, short: "4-7-8", title: "4-7-8 Breathing", kick: "Minutes 0:00 – 3:00", color: "#00d9ff",
+      { n: 1, short: "4-7-8", title: "4-7-8 Breathing", kick: "Minutes 0:00 – 3:00", color: "#5fd6a0",
         ex: ["Inhale 4s, hold 7s, exhale 8s through pursed lips", "Works the breathing muscles of the trunk"] },
-      { n: 2, short: "Windmills", title: "Thoracic Windmills", kick: "Minutes 3:00 – 7:00, alternating", color: "#c6ff3d",
+      { n: 2, short: "Windmills", title: "Thoracic Windmills", kick: "Minutes 3:00 – 7:00, alternating", color: "#e6c85a",
         ex: ["Wide stance, hinge, twist and reach one arm up", "Opens the upper back, chest and the back of the legs"] },
-      { n: 3, short: "Lunge", title: "Deep Runner's Lunge", kick: "Minutes 3:00 – 7:00, alternating", color: "#ffb000",
+      { n: 3, short: "Lunge", title: "Deep Runner's Lunge", kick: "Minutes 3:00 – 7:00, alternating", color: "#ffa657",
         ex: ["Deep lunge, hands inside the front foot, back knee down", "Opens the hips"] },
-      { n: 4, short: "Crocodile", title: "Crocodile Breathing", kick: "Minutes 7:00 – 15:00", color: "#ff4d6d",
+      { n: 4, short: "Crocodile", title: "Crocodile Breathing", kick: "Minutes 7:00 – 15:00", color: "#ff7b72",
         ex: ["Face down, forehead on hands, breathe into the floor", "Strengthens the breathing muscles against resistance"] }
     ],
     muscles: [

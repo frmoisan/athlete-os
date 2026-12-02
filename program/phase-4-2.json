@@ -37,7 +37,6 @@
       "day_number": 1,
       "title": "Upper Power",
       "pill": "Long",
-      "color": "red",
       "targets": ["Chest", "Back", "Arms", "Delts", "Hams & Glutes"],
       "intro": "The 90-minute session. Seven blocks, then Bike Intervals instead of the easy bike. Rest tomorrow.",
       "finisher": "bike-intervals.json",
@@ -62,7 +61,6 @@
       "day_number": 2,
       "title": "Machine Lower",
       "pill": "Drive",
-      "color": "amber",
       "targets": ["Quads", "Hamstrings", "Glutes", "Calves"],
       "exercises": [
         { "name": "Leg Press (Heavy Tempo)", "sets": 3, "reps": "8–10", "rest": 120, "notes": "Feet low and narrow this phase. 3s down, 1s pause. Lower back pinned." },
@@ -79,7 +77,6 @@
       "day_number": 3,
       "title": "Upper Volume",
       "pill": "Pump",
-      "color": "volt",
       "targets": ["Lats", "Chest", "Shoulders", "Arms"],
       "intro": "Four blocks, then Bike Intervals instead of the easy bike.",
       "finisher": "bike-intervals.json",
@@ -97,7 +94,6 @@
       "day_number": 4,
       "title": "Metabolic Crucible",
       "pill": "Metabolic",
-      "color": "blue",
       "targets": ["Quads", "Core", "Conditioning"],
       "intro": "Swings, lunges and carries. Keep moving between stations, but never let form slip for speed.",
       "exercises": [
