@@ -39,7 +39,6 @@
       "pill": "Long",
       "targets": ["Chest", "Back", "Arms", "Delts", "Hams & Glutes"],
       "intro": "The 90-minute session. Seven blocks, then Bike Intervals instead of the easy bike. Rest tomorrow.",
-      "finisher": "bike-intervals.json",
       "exercises": [
         { "name": "Incline DB Press (30°)", "sets": 3, "reps": "6–8", "rest": 120, "notes": "Main anchor lift. Deep stretch. Set 3 at 1 RIR." },
         { "name": "Chest-Supported Machine Row", "sets": 3, "reps": "10", "rest": 0, "notes": "Zero lower back strain. Set 3 at 1 RIR." },
@@ -79,7 +78,6 @@
       "pill": "Pump",
       "targets": ["Lats", "Chest", "Shoulders", "Arms"],
       "intro": "Four blocks, then Bike Intervals instead of the easy bike.",
-      "finisher": "bike-intervals.json",
       "exercises": [
         { "name": "Neutral (V-Bar) Lat Pulldown", "sets": 3, "reps": "8", "rest": 90, "notes": "Drive elbows down. Shoulder safe. Set 3 at 1 RIR." },
         { "name": "Chest-Supported DB Row", "sets": 3, "reps": "12", "rest": 0, "notes": "Wide elbows, squeeze the shoulder blades." },
