@@ -1,4 +1,5 @@
 [
+  { "file": "phase-4-3.json", "label": "Phase 4.3 · base + bonus" },
   { "file": "phase-4-2.json", "label": "Phase 4.2 · 4-day split" },
   { "file": "bike-intervals.json", "label": "Bike Intervals · 18 min" },
   { "file": "Cardio-Respiratory-Flush.json", "label": "15-min Cardio-Respiratory Flush" }
