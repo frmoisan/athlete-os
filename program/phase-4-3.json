@@ -5,7 +5,7 @@
   "steps_target": "8–10k",
   "daily_cardio_bookends": {
     "pre_workout": "8-Minute Easy Warm-Up (Jog on upper days, bike on leg days)",
-    "post_workout": "15-Minute Easy Bike (Zone 2. Sun and Wed: do Bike Intervals instead)"
+    "post_workout": "15-Minute Easy Bike (Zone 2. Skip it on Sun and Wed: the intervals replace it)"
   },
   "day_rotation": [1, 2, 2, 3, 4, 4, 1],
   "warmup": {
@@ -23,10 +23,10 @@
     { "icon": "🧂", "title": "Salt & Water", "color": "pink", "desc": "Warm water + sea salt pinch when dragging. Then a 15-min nasal-breathing walk." }
   ],
   "tips": [
-    "Busy gym: every Sunday block uses one station. Bring the dumbbells to it before set 1. Base first, then bonus, then Bike Intervals.",
+    "Busy gym: every Sunday block uses one station. Bring the dumbbells to it before set 1. Lifts first, then bonus, then the Bike Intervals block.",
     "Rest day. Sleep is the training session. When work stress spikes, protect it.",
     "The rep number is a target, not a limit. Pick a weight that leaves 1–2 reps in the tank at that number. No set goes to failure.",
-    "After lifting, run Bike Intervals instead of the easy bike. If leg press stalls or sleep slips, go back to Sunday intervals only.",
+    "Bike Intervals are the last base block today. Do the bonus before them. If leg press stalls or sleep slips, keep intervals on Sunday only.",
     "Rest day. Protein: 150–200 g a day at your weight, spread over 3–4 meals.",
     "Three ranges: 6–8, 8–12, 12–15. Start at the bottom. When every set reaches the top with a rep to spare, add the smallest weight jump.",
     "Rest day. Stress bloats the scale for days. Judge progress on weekly averages and strength trends, not one weigh-in."
@@ -45,6 +45,7 @@
         { "name": "Lying DB Tricep Extensions", "sets": 3, "reps": "8–12", "rest": 90, "notes": "Same bench. Skullcrusher style. Set 3 at 1 RIR." },
         { "name": "Chest-Supported Machine Row", "sets": 3, "reps": "8–12", "rest": 75, "notes": "Stay on the machine between sets. Set 3 at 1 RIR." },
         { "name": "Parallel Bar Dips", "sets": 3, "reps": "8–12", "rest": 75, "notes": "Stop 1 rep short. Shoulders back, no deep bottom. Past 12 reps, add weight." },
+        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "notes": "Do any bonus first. 3 min easy, then each set: 30s at 8/10, tap, spin easy through the 90s timer. End with 3 min easy." },
 
         { "name": "Incline DB Curls", "sets": 3, "reps": "8–12", "rest": 0, "bonus": true, "notes": "Bench at 45–60°, palms up, arms hanging behind the body. Full stretch at the bottom." },
         { "name": "Seated DB Rear Delt Flyes", "sets": 3, "reps": "12–15", "rest": 60, "bonus": true, "notes": "Same bench. Chest on thighs. Set 3 at 1 RIR." },
@@ -86,6 +87,7 @@
         { "name": "Seated DB Lateral Raises", "sets": 3, "reps": "12–15", "rest": 60, "notes": "Strict form. Lead with the elbows. Set 3 at 1 RIR." },
         { "name": "Machine Preacher Curls", "sets": 3, "reps": "8–12", "rest": 0, "notes": "Lock arms in pad. Slow negative." },
         { "name": "Seated Overhead DB Extension", "sets": 3, "reps": "8–12", "rest": 60, "notes": "One dumbbell, both hands. Elbows point up, lower behind the head for a full stretch. Set 3 at 1 RIR." },
+        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "notes": "Do any bonus first. 3 min easy, then each set: 30s at 8/10, tap, spin easy through the 90s timer. End with 3 min easy." },
 
         { "name": "DB Incline Fly (30°)", "sets": 3, "reps": "12–15", "rest": 0, "bonus": true, "notes": "Wide arc, deep stretch. 1 RIR." },
         { "name": "Seated DB Rear Delt Flyes", "sets": 3, "reps": "12–15", "rest": 60, "bonus": true, "notes": "Chest on thighs. Set 3 at 1 RIR." }
