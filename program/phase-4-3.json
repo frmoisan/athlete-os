@@ -45,7 +45,7 @@
         { "name": "Lying DB Tricep Extensions", "sets": 3, "reps": "8–12", "rest": 90, "notes": "Same bench. Skullcrusher style. Set 3 at 1 RIR." },
         { "name": "Chest-Supported Machine Row", "sets": 3, "reps": "8–12", "rest": 75, "notes": "Stay on the machine between sets. Set 3 at 1 RIR." },
         { "name": "Parallel Bar Dips", "sets": 3, "reps": "8–12", "rest": 75, "notes": "Stop 1 rep short. Shoulders back, no deep bottom. Past 12 reps, add weight." },
-        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "notes": "Do any bonus first. 3 min easy, then each set: 30s at 8/10, tap, spin easy through the 90s timer. End with 3 min easy." },
+        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "finisher": true, "notes": "Do any bonus first. Press Start once: 3 min easy, then 6 rounds of 30s at 8/10 and 90s easy spin, then 3 min easy." },
 
         { "name": "Incline DB Curls", "sets": 3, "reps": "8–12", "rest": 0, "bonus": true, "notes": "Bench at 45–60°, palms up, arms hanging behind the body. Full stretch at the bottom." },
         { "name": "Seated DB Rear Delt Flyes", "sets": 3, "reps": "12–15", "rest": 60, "bonus": true, "notes": "Same bench. Chest on thighs. Set 3 at 1 RIR." },
@@ -87,7 +87,7 @@
         { "name": "Seated DB Lateral Raises", "sets": 3, "reps": "12–15", "rest": 60, "notes": "Strict form. Lead with the elbows. Set 3 at 1 RIR." },
         { "name": "Machine Preacher Curls", "sets": 3, "reps": "8–12", "rest": 0, "notes": "Lock arms in pad. Slow negative." },
         { "name": "Seated Overhead DB Extension", "sets": 3, "reps": "8–12", "rest": 60, "notes": "One dumbbell, both hands. Elbows point up, lower behind the head for a full stretch. Set 3 at 1 RIR." },
-        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "notes": "Do any bonus first. 3 min easy, then each set: 30s at 8/10, tap, spin easy through the 90s timer. End with 3 min easy." },
+        { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "finisher": true, "notes": "Do any bonus first. Press Start once: 3 min easy, then 6 rounds of 30s at 8/10 and 90s easy spin, then 3 min easy." },
 
         { "name": "DB Incline Fly (30°)", "sets": 3, "reps": "12–15", "rest": 0, "bonus": true, "notes": "Wide arc, deep stretch. 1 RIR." },
         { "name": "Seated DB Rear Delt Flyes", "sets": 3, "reps": "12–15", "rest": 60, "bonus": true, "notes": "Chest on thighs. Set 3 at 1 RIR." }

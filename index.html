@@ -944,6 +944,32 @@ function flowDay(data, name) {
   };
 }
 
+function isFinisher(e) { return !!e && e.finisher === true; }
+
+// A finisher written as timed intervals ("sets": 6, "reps": "30s hard", "rest": 90) becomes one
+// guided session: press Start once and the timer runs the easy lead-in, every hard push and
+// easy spin, then the easy lead-out. "lead_in" / "lead_out" are seconds (3 minutes each unless set).
+function intervalFinisher(e) {
+  const n = +e.sets || 0, rest = +e.rest || 0;
+  const m = /^\s*(\d+)\s*(s|sec|seconds?|min|minutes?)\b/i.exec(String(e.reps || ''));
+  if (!n || !rest || !m) return null;
+  const work = +m[1] * (/^m/i.test(m[2]) ? 60 : 1);
+  const lead = v => (v == null ? 180 : Math.max(0, +v || 0));
+  const segs = [];
+  if (lead(e.lead_in)) segs.push({ name: 'Easy warm-up', sec: lead(e.lead_in), hard: false, text: 'Light resistance, smooth cadence. Raise the effort a little each minute.' });
+  for (let i = 1; i <= n; i++) {
+    segs.push({ name: 'Hard push ' + i + ' of ' + n, sec: work, hard: true, text: 'Raise the resistance and push to 8 out of 10. Stay seated. Strong, not an all-out sprint.' });
+    segs.push({ name: 'Easy spin ' + i + ' of ' + n, sec: rest, hard: false, text: 'Drop the resistance and spin easy. Slow your breathing.' });
+  }
+  if (lead(e.lead_out)) segs.push({ name: 'Easy cool-down', sec: lead(e.lead_out), hard: false, text: 'Keep the legs turning lightly until your breathing is back to normal.' });
+  const total = segs.reduce((a, s) => a + s.sec, 0);
+  return {
+    type: 'flow', header: '🚴 Finisher', name: e.name,
+    sets: Math.round(total / 60) + ' min · ' + n + ' × ' + work + 's hard / ' + rest + 's easy · hands-free timer',
+    note: e.notes || e.note || '', segments: segs
+  };
+}
+
 // extras: { "bike-intervals.json": <that file's content> } for days that name a "finisher".
 function normalizeProgram(data, file, extras) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
@@ -962,12 +988,15 @@ function normalizeProgram(data, file, extras) {
     color: d.color || '',
     targets: Array.isArray(d.targets) ? d.targets.join(' · ') : (d.targets || ''),
     intro: d.intro || '',
-    // "finisher": "bike-intervals.json" swaps the post-workout card for that guided session.
+    // An exercise marked "finisher": true goes last, after the bonus, and replaces the
+    // post-workout card for that day (bike intervals on some days, easy bike on the others).
+    // A day-level "finisher": "some-file.json" does the same with a guided session file.
     exercises: [bookend(book.pre_workout, '🏃 Pre-workout')]
-      .concat(simpleBlocks(d.exercises), [
-        (d.finisher && extras && extras[d.finisher] && flowBlock(extras[d.finisher], '🚴 Finisher')) ||
-        bookend(book.post_workout, '🚶 Post-workout')
-      ])
+      .concat(simpleBlocks((d.exercises || []).filter(e => !isFinisher(e))),
+        (d.exercises || []).some(isFinisher)
+          ? d.exercises.filter(isFinisher).map(e => intervalFinisher(e) || Object.assign({ type: 'cardio', header: '🚴 Finisher' }, simpleExercise(e, true)))
+          : [(typeof d.finisher === 'string' && extras && extras[d.finisher] && flowBlock(extras[d.finisher], '🚴 Finisher')) ||
+             bookend(book.post_workout, '🚶 Post-workout')])
       .filter(Boolean)
   }));
   const flow = !days.length && Array.isArray(data.exercises) && data.exercises.length;
