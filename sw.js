@@ -3,9 +3,9 @@
 // soon as you are online; cached copy when the network is down or too slow.
 // fonts/ and icons/: cached copy first (they never change).
 // Bump VERSION only if you change this file's logic or replace a font/icon.
-const VERSION = 'athlete-os-v3';
+const VERSION = 'athlete-os-v4';
 const SHELL = [
-  './', 'index.html', 'program.json', 'manifest.webmanifest',
+  './', 'index.html', 'program.json', 'targets.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/jetbrains-mono-latin-wght-normal.woff2'
 ];

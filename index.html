@@ -307,6 +307,7 @@ body.timer-on .screen { padding-bottom: calc(var(--nav-h) + var(--safe-bottom) +
 .weight-input::-webkit-outer-spin-button, .weight-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .weight-input:focus { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .weight-input::placeholder { color: var(--faint); font-weight: 400; }
+.weight-input.auto { color: var(--muted); font-weight: 400; }   /* filled in by the app, not confirmed yet */
 .set-btn {
   height: 46px; cursor: pointer; background: transparent; border: 1px solid var(--border); border-radius: var(--btn); color: var(--muted);
   font-size: 14px; font-weight: 600;
@@ -403,8 +404,8 @@ body.timer-on::after {
 }
 .dock-btn:active { border-color: var(--accent); color: var(--accent); }
 .dock-btn.skip { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--accent); }
-/* Slanted bar: starts full and empties as the time above counts down. */
-.dock-bar { position: relative; height: 20px; margin: 10px 12px 0 6px; background: var(--track); transform: skewX(-24deg); overflow: hidden; border-radius: 3px; }
+/* Flat bar: starts full and empties as the time above counts down. */
+.dock-bar { position: relative; height: 14px; margin: 10px 6px 0 0; background: var(--track); overflow: hidden; border-radius: 4px; }
 .dock-bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(1); }
 .dock-wrap.hard:not(.go) .dock-time { color: #ffffff; }
 .dock-wrap.hard:not(.go) .dock-label { color: var(--accent); font-weight: 700; }
@@ -466,6 +467,38 @@ body.timer-on::after {
 .exh-rows div { display: flex; justify-content: space-between; gap: 10px; }
 .exh-rows b { color: var(--text); font-weight: 600; }
 .print-btn { width: 100%; margin-top: 10px; }
+
+/* ── STRENGTH TARGETS ──
+   On the sets line of an exercise: your best weight, then a track where you stay at the
+   first quarter and the next target (solid, then strong) slides toward you as you progress. */
+.ex-sets.has-go { display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; }
+.ex-sets.has-go .meta { flex: none; }
+.tgt-now { flex: none; color: var(--accent); font-weight: 700; }
+.tgt { position: relative; flex: 1; min-width: 0; height: 17px; overflow: hidden; font-size: 11px; color: var(--muted); }
+.tgt-track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--track); border-radius: 2px; }
+.tgt-fill { position: absolute; left: 0; width: 25%; bottom: 0; height: 3px; background: var(--accent); border-radius: 2px 0 0 2px; }
+.tgt-ms { position: absolute; bottom: 5px; transform: translateX(-50%); line-height: 12px; transition: left .6s ease, opacity .3s; }
+.tgt-ms::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 2px; height: 5px; margin-left: -1px; background: var(--text); }
+.tgt-ms.off { opacity: 0; }
+.tgt-ms.done { color: transparent; }                    /* passed: only its tick stays, in the day colour */
+.tgt-ms.done::after { background: #000; }
+.tgt-now.pulse { animation: tgtpulse .9s ease 2; display: inline-block; }
+@keyframes tgtpulse { 50% { transform: scale(1.5); } }
+/* A target too far to fit: shown in grey at the right edge, the side where it lies. */
+.tgt-pin { position: absolute; right: 0; bottom: 5px; line-height: 12px; color: var(--faint); }
+.bw-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); padding: 0 2px 12px; }
+.bw-row input { width: 86px; height: 40px; }
+.tg-list { display: flex; flex-direction: column; gap: 8px; }
+.tg-row { padding: 12px 14px 14px; }
+.tg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tg-name { font-size: 15px; font-weight: 600; line-height: 1.25; min-width: 0; }
+.tg-num { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tg-num b { color: var(--text); font-weight: 700; }
+.tg-load { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tg-bar { display: flex; gap: 3px; height: 5px; margin-top: 10px; }
+.tg-bar div { position: relative; background: var(--track); border-radius: 2px; overflow: hidden; }
+.tg-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #ffffff; }
+.tg-bar div + div i { background: var(--muted); }
 
 /* Utility */
 .text-volt { color: var(--volt); }
@@ -657,6 +690,9 @@ body.timer-on::after {
 
   <div class="section-label">Week by week</div>
   <div class="wk-chart cut" id="wk-chart"></div>
+
+  <div class="section-label">Strength targets</div>
+  <div id="tg-wrap"></div>
 
   <div class="section-label">Exercises</div>
   <div class="exh-list" id="exh-list"></div>
@@ -1381,6 +1417,7 @@ function renderExercises(dayNum) {
     <div class="done-banner-sub" id="done-banner-sub"></div>
   </div>`;
   $('ex-list').innerHTML = html;
+  paintTargets();
   updateWorkoutProgress(dayNum);
 
   if (pendingScroll) {
@@ -1421,6 +1458,7 @@ function renderCard(id, inBlock) {
   const sdone = done ? n : Math.min(+ds['s_' + id] || 0, n);
   const open = expanded.has(id);
   const weights = ds['w_' + id] || [];
+  const auto = ds['wa_' + id] || [];   // which weights the app filled in
   const wCount = Math.min(+ex.weightSets || 0, n);
   const last = hist[id];
   const metaLine = [ex.sets, m.kind === 'main' ? ex.rest : ''].filter(Boolean).join(' · ');
@@ -1437,9 +1475,9 @@ function renderCard(id, inBlock) {
     for (let i = 0; i < n; i++) {
       const prev = last && last.w && last.w[i] ? last.w[i] : '';
       cells += `<div class="set-cell ${i < sdone ? 'done' : ''}">` +
-        (i < wCount ? `<input type="number" class="weight-input" inputmode="decimal" step="any" min="0"
+        (i < wCount ? `<input type="number" class="weight-input ${auto[i] ? 'auto' : ''}" inputmode="decimal" step="any" min="0"
             aria-label="Set ${i + 1} weight in lbs" placeholder="${prev || 'lbs'}" value="${weights[i] || ''}"
-            onchange="saveWeight('${id}',${i},this.value)" onfocus="this.select()">` : '') +
+            onchange="saveWeight('${id}',${i},this.value)" onfocus="confirmWeight('${id}',${i},this)">` : '') +
         `<button class="set-btn" onclick="tapSet('${id}',${i})" aria-pressed="${i < sdone}">${n <= 4 ? 'Set ' : 'S'}${i + 1}</button></div>`;
     }
     detail += `<div class="sets-head"><span>${wCount ? 'Weight (lbs)' : 'Tap when done'}</span><span>${restLabel}</span></div>
@@ -1468,7 +1506,7 @@ function renderCard(id, inBlock) {
       <button class="ex-open" onclick="toggleExpand('${id}')" aria-expanded="${open}">
         <div class="ex-main">
           <div class="ex-name">${ex.name}</div>
-          <div class="ex-sets">${metaLine}</div>
+          ${wCount && targetFor(ex.name) ? `<div class="ex-sets has-go"><span class="meta">${shortMeta(metaLine)}</span>${targetHTML(id)}</div>` : `<div class="ex-sets">${metaLine}</div>`}
         </div>
         ${n > 0 && !done && sdone > 0 ? `<div class="ex-progress">${sdone}/${n}</div>` : ''}
         ${inBlock ? '' : CHEV_SVG}
@@ -1510,6 +1548,8 @@ function tapSet(id, i) {
   const next = (i + 1 === cur) ? i : i + 1;
   ds['s_' + id] = next;
   ds[id] = next >= m.sets;
+  if (next > cur) fillWeights(id, cur, next);
+  else if ((ds['wa_' + id] || [])[i]) { ds['w_' + id][i] = ''; ds['wa_' + id][i] = false; }
   touch(m.day);
   saveState();
   buzz(12);
@@ -1540,12 +1580,38 @@ function advance(id) {
   else pendingScroll = 'done-banner';
 }
 
+// Tapping a set with an empty weight box fills it in: the weight of the set before it, or
+// last session's for the first set. It stays marked "auto" (dimmer) until tapped or edited.
+function fillWeights(id, from, to) {
+  const m = EX[id], ds = dayState(m.day);
+  const count = Math.min(+m.ex.weightSets || 0, m.sets);
+  const last = (hist[id] && hist[id].w) || [];
+  for (let i = from; i < to && i < count; i++) {
+    const w = ds['w_' + id] || (ds['w_' + id] = []);
+    if (w[i]) continue;
+    const guess = (i > 0 && w[i - 1]) || last[i] || last.slice(0, i).reverse().find(Boolean) || '';
+    if (!guess) continue;
+    w[i] = String(guess);
+    (ds['wa_' + id] || (ds['wa_' + id] = []))[i] = true;
+    ds['wd_' + id] = todayISO();
+  }
+}
+function confirmWeight(id, setIndex, el) {
+  const ds = dayState(EX[id].day);
+  if ((ds['wa_' + id] || [])[setIndex]) { ds['wa_' + id][setIndex] = false; saveState(); }
+  el.classList.remove('auto');
+  el.select();
+}
+
 function saveWeight(id, setIndex, value) {
   const ds = dayState(EX[id].day);
   if (!ds['w_' + id]) ds['w_' + id] = [];
+  if (ds['wa_' + id]) ds['wa_' + id][setIndex] = false;
+  const before = bestWeight(EX[id].ex.name);
   ds['w_' + id][setIndex] = value;
   ds['wd_' + id] = todayISO();
   saveState();
+  paintTargets(EX[id].ex.name, before);
 }
 
 function toggleBonus() {
@@ -1679,6 +1745,126 @@ function updateHomeProgress() {
 // ══════════════════════════════════════
 // STATS, "TRY MORE" AND BACKUP
 // ══════════════════════════════════════
+// ── Strength targets (targets.json) ──
+// Each target is a ratio of bodyweight: "solid" then "strong". Matched to exercises by name.
+let TARGETS = {};        // lower-case exercise name -> { solid, strong, load, guess, start } (ratios)
+let TARGET_BW = 0;       // bodyweight from the file; prefs.bodyweight (set on Stats) wins
+async function loadTargets() {
+  const key = CACHE_KEY + ':targets.json';
+  let raw = null;
+  try { raw = await fetchJSON('targets.json'); writeCache(key, raw); }
+  catch (e) { raw = readCache(key); }
+  TARGETS = {}; TARGET_BW = +(raw && raw.bodyweight) || 0;
+  ((raw && raw.targets) || []).forEach(t => {
+    if (!t || !t.name || !(+t.strong > 0)) return;
+    TARGETS[String(t.name).toLowerCase()] = { solid: +t.solid || 0, strong: +t.strong, load: t.load || '',
+      guess: /guess/i.test(t.confidence || ''), start: +t.start || 0 };
+  });
+}
+function bodyweight() { return +prefs.bodyweight || TARGET_BW || 0; }
+function round5(v) { return Math.round(v / 5) * 5; }
+// -> { solid, strong (lb), load, guess, start } or null. A solid of 0 (bodyweight dips) means "no solid target".
+function targetFor(name) {
+  const t = TARGETS[String(name || '').toLowerCase()], bw = bodyweight();
+  if (!t || !bw) return null;
+  return { solid: round5(t.solid * bw), strong: round5(t.strong * bw), load: t.load, guess: t.guess, start: t.start };
+}
+// Heaviest weight logged for an exercise, on any day it appears. Until it is logged, the file's "start".
+function bestWeight(name) {
+  let best = 0;
+  Object.keys(EX).forEach(id => {
+    if (EX[id].ex.name !== name) return;
+    sessionsOf(id).forEach(s => { best = Math.max(best, ...nums(s.w)); });
+    best = Math.max(best, ...currentWeights(id));
+  });
+  const t = TARGETS[String(name || '').toLowerCase()];
+  return best || (t ? t.start : 0);
+}
+function milestones(t) { return (t.solid > 0 ? [{ v: t.solid, k: 'solid' }] : []).concat([{ v: t.strong, k: 'strong' }]); }
+// How many pounds fit between the centre and the edge of the track.
+function trackSpan(t) { return Math.max(10, 0.3 * (t.solid || t.strong)); }
+
+// "3 sets × 8–12 reps · Rest 75s" -> "3 × 8–12 · 75s", to leave room for the track on the same line.
+function shortMeta(s) { return String(s).replace(/ sets?(?= ×)/i, '').replace(/ reps\b/i, '').replace(/Rest /i, ''); }
+const TGT_ME = 25;       // where you stand on the track, in % of its width
+function targetHTML(id) {
+  const name = EX[id].ex.name, t = targetFor(name);
+  if (!t) return '';
+  const marks = milestones(t).map(m => `<span class="tgt-ms" data-v="${m.v}" data-k="${m.k}"></span>`).join('');
+  return `<span class="tgt-now" data-now="${esc(name)}"></span>` +
+    `<span class="tgt" data-name="${esc(name)}"><i class="tgt-track"></i><i class="tgt-fill"></i>${marks}<span class="tgt-pin"></span></span>`;
+}
+// Position every track on screen (or only those of one exercise, after a weight was typed).
+// "before" is the best weight before that change: reaching a target just now gives a pulse.
+function paintTargets(onlyName, before) {
+  document.querySelectorAll('.tgt').forEach(el => {
+    const name = el.dataset.name;
+    if (onlyName && name !== onlyName) return;
+    const t = targetFor(name);
+    if (!t) return;
+    const cur = bestWeight(name), k = (100 - TGT_ME) / (2 * trackSpan(t)), pre = t.guess ? '~' : '';
+    let pin = '', ahead = false, reached = '', crossed = false;
+    el.querySelectorAll('.tgt-ms').forEach(ms => {
+      const v = +ms.dataset.v, x = TGT_ME + (v - cur) * k, ok = cur >= v;
+      ms.textContent = pre + v;
+      ms.classList.toggle('done', ok);
+      ms.classList.toggle('off', x < 0 || x > 84);
+      ms.style.left = Math.max(-20, Math.min(120, ok ? x : Math.max(x, TGT_ME + 14))).toFixed(1) + '%';
+      if (ok) reached = ms.dataset.k;
+      else if (x > 84) { if (!pin) pin = pre + v + ' ›'; }   // the next one, too far to fit
+      else ahead = true;
+      if (before != null && before < v && ok) crossed = true;
+    });
+    el.querySelector('.tgt-pin').textContent = ahead ? '' : pin;
+    const now = el.previousElementSibling;
+    now.textContent = (reached ? '✓ ' : '') + (cur || '–');
+    now.title = reached ? reached + ' reached' : '';
+    if (crossed) { now.classList.remove('pulse'); void now.offsetWidth; now.classList.add('pulse'); buzz([60, 40, 120]); }
+  });
+}
+
+function setBodyweight(v) {
+  v = Math.round(+v);
+  if (!(v >= 60 && v <= 600)) { renderTargetStats(); return; }
+  prefs.bodyweight = v;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  renderTargetStats();
+  if (WORKOUTS[currentDay] && $('ex-list')) renderExercises(currentDay);
+}
+// Stats page: every exercise of the program that has a target, biggest gap first.
+function renderTargetStats() {
+  const wrap = $('tg-wrap');
+  if (!wrap) return;
+  const names = [...new Set(Object.keys(EX).filter(id => +EX[id].ex.weightSets > 0).map(id => EX[id].ex.name))];
+  const rows = names.map(name => {
+    const t = targetFor(name);
+    if (!t) return null;
+    const cur = bestWeight(name), next = milestones(t).find(m => cur < m.v);
+    return { name, t, cur, next, score: next ? cur / next.v + (next.k === 'strong' ? 1 : 0) : 3 };
+  }).filter(Boolean).sort((a, b) => a.score - b.score);
+  if (!rows.length) {
+    wrap.innerHTML = `<div class="empty-note">No targets for this program. They come from targets.json, matched by exercise name.</div>`;
+    return;
+  }
+  const atSolid = rows.filter(r => r.cur >= r.t.solid).length, atStrong = rows.filter(r => r.cur >= r.t.strong).length;
+  wrap.innerHTML =
+    `<div class="bw-row"><label for="bw-input">Bodyweight</label>` +
+    `<input class="weight-input" id="bw-input" type="number" inputmode="numeric" min="60" max="600" value="${bodyweight()}" onchange="setBodyweight(this.value)" onfocus="this.select()"> lb</div>` +
+    `<div class="stat-tiles" style="grid-template-columns:1fr 1fr;margin-bottom:10px">` +
+    `<div class="stat-tile cut"><b>${atSolid}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>At solid</span></div>` +
+    `<div class="stat-tile cut"><b>${atStrong}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>At strong</span></div></div>` +
+    `<div class="tg-list">` + rows.map(r => {
+      const t = r.t, pre = t.guess ? '~' : '';
+      const a = t.solid ? Math.min(1, r.cur / t.solid) : 1;
+      const b = Math.max(0, Math.min(1, (r.cur - t.solid) / (t.strong - t.solid || 1)));
+      return `<div class="tg-row cut"><div class="tg-top"><div class="tg-name">${esc(r.name)}</div>` +
+        `<div class="tg-num"><b>${r.cur || '–'}</b>${r.next ? ' → ' + pre + r.next.v + ' ' + r.next.k : ' · strong ✓'}</div></div>` +
+        `<div class="tg-load">${esc(t.load)}${t.solid ? ' · solid ' + pre + t.solid : ''} · strong ${pre}${t.strong}</div>` +
+        `<div class="tg-bar">${t.solid ? `<div style="flex:${t.solid}"><i style="width:${(a * 100).toFixed(0)}%"></i></div>` : ''}` +
+        `<div style="flex:${t.strong - t.solid}"><i style="width:${(b * 100).toFixed(0)}%"></i></div></div></div>`;
+    }).join('') + `</div>`;
+}
+
 function sessionsOf(id) { const e = hist[id] || {}; return e.h || (e.w ? [{ d: e.d, w: e.w }] : []); }
 function nums(arr) { return (arr || []).map(parseFloat).filter(v => v > 0); }
 function currentWeights(id) { return EX[id] ? nums((state['day' + EX[id].day] || {})['w_' + id]) : []; }
@@ -1725,6 +1911,8 @@ function renderStats() {
     weeks.map(x => `<div class="wk-bar ${x.now ? 'now' : ''}"><em>${x.pct || 0}%</em>` +
       `<i style="height:${Math.round((x.pct || 0) / top * H)}px"></i><span>${x.now ? 'Now' : fmtDate(x.d)}</span></div>`).join('') +
     `</div>` + (weeks.length < 2 ? `<div class="empty-note" style="padding-top:10px">Each time you tap “Reset week” on Home, that week is added here.</div>` : '');
+
+  renderTargetStats();
 
   // Every exercise with logged weights: best set, trend, and its past sessions.
   const ids = [...new Set(Object.keys(hist).concat(Object.keys(EX).filter(id => currentWeights(id).length)))];
@@ -2106,6 +2294,7 @@ window.onload = async function() {
 
   applyProgram(program);
   loadState();
+  await loadTargets();
   renderHome();
   cacheOtherPrograms();
 

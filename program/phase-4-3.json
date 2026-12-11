@@ -85,8 +85,8 @@
         { "name": "Neutral (V-Bar) Lat Pulldown", "sets": 3, "reps": "8–12", "rest": 90, "notes": "Drive elbows down. Shoulder safe. Set 3 at 1 RIR." },
         { "name": "Chest-Supported DB Row", "sets": 3, "reps": "8–12", "rest": 0, "notes": "Wide elbows, squeeze the shoulder blades." },
         { "name": "Seated DB Lateral Raises", "sets": 3, "reps": "12–15", "rest": 60, "notes": "Strict form. Lead with the elbows. Set 3 at 1 RIR." },
-        { "name": "Machine Preacher Curls", "sets": 3, "reps": "8–12", "rest": 0, "notes": "Lock arms in pad. Slow negative." },
-        { "name": "Seated Overhead DB Extension", "sets": 3, "reps": "8–12", "rest": 60, "notes": "One dumbbell, both hands. Elbows point up, lower behind the head for a full stretch. Set 3 at 1 RIR." },
+        { "name": "Preacher DB Curls", "sets": 3, "reps": "8–12", "rest": 0, "notes": "Dumbbells on the preacher pad. Lock arms in pad. Slow negative." },
+        { "name": "Seated Overhead DB Extension", "sets": 3, "reps": "8–12", "rest": 60, "notes": "Both hands on ONE dumbbell, not one arm at a time. Elbows forward and up, lower behind the head. Start at 50 lb. Set 3 at 1 RIR." },
         { "name": "Bike Intervals", "sets": 6, "reps": "30s hard", "rest": 90, "log_weight": false, "finisher": true, "notes": "Do any bonus first. Press Start once: 3 min easy, then 6 rounds of 30s at 8/10 and 90s easy spin, then 3 min easy." },
 
         { "name": "DB Incline Fly (30°)", "sets": 3, "reps": "12–15", "rest": 0, "bonus": true, "notes": "Wide arc, deep stretch. 1 RIR." },

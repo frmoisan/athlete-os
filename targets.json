@@ -1,0 +1,43 @@
+{
+  "_how_this_works": [
+    "Strength targets, matched to exercises by name (the name must be the same as in the program file).",
+    "solid and strong are ratios of bodyweight; the app multiplies them by bodyweight and rounds to 5 lb.",
+    "bodyweight here is the starting value; it can be changed on the Stats page of the app.",
+    "start is the weight you were lifting when this file was written. It is used until you log that exercise in the app.",
+    "confidence: Likely or Guessing. Guessing targets show with a ~ in front."
+  ],
+  "bodyweight": 208,
+  "targets": [
+    { "name": "Incline DB Press (30°)", "solid": 0.34, "strong": 0.46, "load": "Per dumbbell", "confidence": "Likely", "start": 70 },
+    { "name": "Flat Dumbbell Press", "solid": 0.34, "strong": 0.45, "load": "Per dumbbell", "confidence": "Likely", "start": 60 },
+    { "name": "Seated DB Hammer Curls", "solid": 0.19, "strong": 0.27, "load": "Per dumbbell", "confidence": "Likely", "start": 40 },
+    { "name": "Lying DB Tricep Extensions", "solid": 0.15, "strong": 0.22, "load": "Per dumbbell", "confidence": "Likely", "start": 40 },
+    { "name": "Chest-Supported Machine Row", "solid": 0.72, "strong": 1.00, "load": "Machine", "confidence": "Guessing", "start": 120 },
+    { "name": "Parallel Bar Dips", "solid": 0.00, "strong": 0.27, "load": "Weight added to bodyweight", "confidence": "Likely", "start": 0 },
+    { "name": "Incline DB Curls", "solid": 0.16, "strong": 0.23, "load": "Per dumbbell", "confidence": "Likely", "start": 30 },
+    { "name": "Seated DB Rear Delt Flyes", "solid": 0.09, "strong": 0.14, "load": "Per dumbbell", "confidence": "Guessing", "start": 20 },
+    { "name": "Machine Hip Thrust", "solid": 1.35, "strong": 2.10, "load": "Machine", "confidence": "Guessing", "start": 140 },
+    { "name": "Standing DB Lateral Raises", "solid": 0.10, "strong": 0.14, "load": "Per dumbbell", "confidence": "Likely", "start": 15 },
+    { "name": "Lying Leg Curls", "solid": 0.54, "strong": 0.79, "load": "Machine", "confidence": "Guessing", "start": 110 },
+    { "name": "Standing DB Calf Raises", "solid": 0.27, "strong": 0.42, "load": "Per dumbbell", "confidence": "Guessing", "start": 30 },
+    { "name": "Wide-Grip Lat Pulldown", "solid": 0.68, "strong": 0.97, "load": "Machine", "confidence": "Likely", "start": 115 },
+    { "name": "Ab Crunch Machine", "solid": 0.58, "strong": 0.88, "load": "Machine", "confidence": "Guessing", "start": 70 },
+    { "name": "Leg Press (Heavy Tempo)", "solid": 2.00, "strong": 2.90, "load": "Plates on the sled", "confidence": "Likely", "start": 385 },
+    { "name": "Seated Leg Curls", "solid": 0.65, "strong": 0.94, "load": "Machine", "confidence": "Guessing", "start": 130 },
+    { "name": "Leg Extensions", "solid": 0.68, "strong": 1.00, "load": "Machine", "confidence": "Guessing", "start": 120 },
+    { "name": "Single-Leg KB Calf Raise", "solid": 0.15, "strong": 0.30, "load": "One kettlebell", "confidence": "Guessing", "start": 40 },
+    { "name": "Seated Hip Abductor", "solid": 0.65, "strong": 0.98, "load": "Machine", "confidence": "Guessing", "start": 110 },
+    { "name": "Seated Hip Adductor", "solid": 0.65, "strong": 0.98, "load": "Machine", "confidence": "Guessing", "start": 180 },
+    { "name": "Seated Calf Raises", "solid": 0.72, "strong": 1.17, "load": "Machine", "confidence": "Guessing", "start": 135 },
+    { "name": "Neutral (V-Bar) Lat Pulldown", "solid": 0.75, "strong": 1.05, "load": "Machine", "confidence": "Likely", "start": 121 },
+    { "name": "Chest-Supported DB Row", "solid": 0.30, "strong": 0.43, "load": "Per dumbbell", "confidence": "Likely", "start": 35 },
+    { "name": "Seated DB Lateral Raises", "solid": 0.10, "strong": 0.14, "load": "Per dumbbell", "confidence": "Likely", "start": 15 },
+    { "name": "Preacher DB Curls", "solid": 0.17, "strong": 0.25, "load": "Per dumbbell", "confidence": "Likely", "start": 40 },
+    { "name": "Seated Overhead DB Extension", "solid": 0.30, "strong": 0.43, "load": "One dumbbell, both hands", "confidence": "Likely" },
+    { "name": "DB Incline Fly (30°)", "solid": 0.16, "strong": 0.24, "load": "Per dumbbell", "confidence": "Likely", "start": 60 },
+    { "name": "Heavy DB Swings", "solid": 0.25, "strong": 0.38, "load": "One dumbbell", "confidence": "Likely", "start": 40 },
+    { "name": "DB Reverse Lunges", "solid": 0.27, "strong": 0.40, "load": "Per dumbbell", "confidence": "Likely", "start": 20 },
+    { "name": "Single-Arm DB Suitcase Carries", "solid": 0.35, "strong": 0.50, "load": "One dumbbell", "confidence": "Likely", "start": 75 },
+    { "name": "Lean-Away DB Lateral Raise", "solid": 0.09, "strong": 0.13, "load": "One dumbbell", "confidence": "Likely", "start": 20 }
+  ]
+}
