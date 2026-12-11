@@ -495,6 +495,12 @@ body.timer-on::after {
 .tg-num { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
 .tg-num b { color: var(--text); font-weight: 700; }
 .tg-load { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tg-row { cursor: pointer; }
+.tg-edit { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted); cursor: default; }
+.tg-edit input { width: 76px; height: 40px; }
+.tg-edit button { height: 40px; padding: 0 14px; border-radius: var(--btn); border: 1px solid var(--border); background: none; color: var(--text); font: inherit; font-weight: 600; }
+.tg-edit button.go { background: #ffffff; color: #000; border-color: #ffffff; }
+.tg-hint { font-size: 12px; color: var(--muted); margin: 0 2px 10px; }
 .tg-bar { display: flex; gap: 3px; height: 5px; margin-top: 10px; }
 .tg-bar div { position: relative; background: var(--track); border-radius: 2px; overflow: hidden; }
 .tg-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #ffffff; }
@@ -1778,7 +1784,29 @@ function bestWeight(name) {
     best = Math.max(best, ...currentWeights(id));
   });
   const t = TARGETS[String(name || '').toLowerCase()];
-  return best || (t ? t.start : 0);
+  const mine = (prefs.tstart || {})[name];
+  return best || (mine != null ? +mine : (t ? t.start : 0));
+}
+// Stats: correct the weight of one exercise (for instance after logging it on a different machine).
+// The weights logged so far for that exercise are removed and the typed weight becomes its starting point.
+let tgEdit = null, TG_NAMES = [];
+function editTarget(i) { tgEdit = tgEdit === TG_NAMES[i] ? null : TG_NAMES[i]; renderTargetStats(); const el = $('tg-edit-input'); if (el) { el.focus(); el.select(); } }
+function setTargetWeight() {
+  const name = tgEdit, v = parseFloat(($('tg-edit-input') || {}).value);
+  if (!name || !(v >= 0 && v <= 2000)) return;
+  if (!confirm('Set ' + name + ' to ' + v + ' lb?\n\nThe weights logged so far for this exercise are erased. Other exercises are not touched.')) return;
+  Object.keys(EX).forEach(id => {
+    if (EX[id].ex.name !== name) return;
+    delete hist[id];
+    const ds = dayState(EX[id].day);
+    delete ds['w_' + id]; delete ds['wa_' + id]; delete ds['wd_' + id];
+  });
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch (e) {}
+  saveState();
+  (prefs.tstart || (prefs.tstart = {}))[name] = v;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  tgEdit = null;
+  renderStats();
 }
 function milestones(t) { return (t.solid > 0 ? [{ v: t.solid, k: 'solid' }] : []).concat([{ v: t.strong, k: 'strong' }]); }
 // How many pounds fit between the centre and the edge of the track.
@@ -1847,6 +1875,7 @@ function renderTargetStats() {
     wrap.innerHTML = `<div class="empty-note">No targets for this program. They come from targets.json, matched by exercise name.</div>`;
     return;
   }
+  TG_NAMES = rows.map(r => r.name);
   const atSolid = rows.filter(r => r.cur >= r.t.solid).length, atStrong = rows.filter(r => r.cur >= r.t.strong).length;
   wrap.innerHTML =
     `<div class="bw-row"><label for="bw-input">Bodyweight</label>` +
@@ -1854,15 +1883,17 @@ function renderTargetStats() {
     `<div class="stat-tiles" style="grid-template-columns:1fr 1fr;margin-bottom:10px">` +
     `<div class="stat-tile cut"><b>${atSolid}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>◆ At solid</span></div>` +
     `<div class="stat-tile cut"><b>${atStrong}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>★ At strong</span></div></div>` +
-    `<div class="tg-list">` + rows.map(r => {
+    `<div class="tg-hint">Tap an exercise to correct its weight.</div>` +
+    `<div class="tg-list">` + rows.map((r, i) => {
       const t = r.t, pre = t.guess ? '~' : '';
       const a = t.solid ? Math.min(1, r.cur / t.solid) : 1;
       const b = Math.max(0, Math.min(1, (r.cur - t.solid) / (t.strong - t.solid || 1)));
-      return `<div class="tg-row cut"><div class="tg-top"><div class="tg-name">${esc(r.name)}</div>` +
+      const edit = tgEdit === r.name ? `<div class="tg-edit" onclick="event.stopPropagation()"><input class="weight-input" id="tg-edit-input" type="number" inputmode="decimal" min="0" value="${r.cur || ''}" aria-label="Weight for ${esc(r.name)}"> lb <button class="go" onclick="setTargetWeight()">Set</button><button onclick="editTarget(${i})">Cancel</button></div>` : '';
+      return `<div class="tg-row cut" onclick="editTarget(${i})"><div class="tg-top"><div class="tg-name">${esc(r.name)}</div>` +
         `<div class="tg-num"><b>${r.cur || '–'}</b>${r.next ? ' → ' + TGT_ICON[r.next.k] + ' ' + pre + r.next.v : ' ★'}</div></div>` +
         `<div class="tg-load">${esc(t.load)}${t.solid ? ' · ◆ solid ' + pre + t.solid : ''} · ★ strong ${pre}${t.strong}</div>` +
         `<div class="tg-bar">${t.solid ? `<div style="flex:${t.solid}"><i style="width:${(a * 100).toFixed(0)}%"></i></div>` : ''}` +
-        `<div style="flex:${t.strong - t.solid}"><i style="width:${(b * 100).toFixed(0)}%"></i></div></div></div>`;
+        `<div style="flex:${t.strong - t.solid}"><i style="width:${(b * 100).toFixed(0)}%"></i></div></div>${edit}</div>`;
     }).join('') + `</div>`;
 }
 
