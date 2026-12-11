@@ -1786,6 +1786,7 @@ function trackSpan(t) { return Math.max(10, 0.3 * (t.solid || t.strong)); }
 
 // "3 sets × 8–12 reps · Rest 75s" -> "3 × 8–12 · 75s", to leave room for the track on the same line.
 function shortMeta(s) { return String(s).replace(/ sets?(?= ×)/i, '').replace(/ reps\b/i, '').replace(/Rest /i, ''); }
+const TGT_ICON = { solid: '◆', strong: '★' };   // one icon per target, used on the track and on Stats
 const TGT_ME = 25;       // where you stand on the track, in % of its width
 function targetHTML(id) {
   const name = EX[id].ex.name, t = targetFor(name);
@@ -1806,18 +1807,18 @@ function paintTargets(onlyName, before) {
     let pin = '', ahead = false, reached = '', crossed = false;
     el.querySelectorAll('.tgt-ms').forEach(ms => {
       const v = +ms.dataset.v, x = TGT_ME + (v - cur) * k, ok = cur >= v;
-      ms.textContent = pre + v;
+      ms.textContent = TGT_ICON[ms.dataset.k] + pre + v;
       ms.classList.toggle('done', ok);
       ms.classList.toggle('off', x < 0 || x > 84);
       ms.style.left = Math.max(-20, Math.min(120, ok ? x : Math.max(x, TGT_ME + 14))).toFixed(1) + '%';
       if (ok) reached = ms.dataset.k;
-      else if (x > 84) { if (!pin) pin = pre + v + ' ›'; }   // the next one, too far to fit
+      else if (x > 84) { if (!pin) pin = TGT_ICON[ms.dataset.k] + pre + v + ' ›'; }   // the next one, too far to fit
       else ahead = true;
       if (before != null && before < v && ok) crossed = true;
     });
     el.querySelector('.tgt-pin').textContent = ahead ? '' : pin;
     const now = el.previousElementSibling;
-    now.textContent = (reached ? '✓ ' : '') + (cur || '–');
+    now.textContent = (reached ? TGT_ICON[reached] + ' ' : '') + (cur || '–');
     now.title = reached ? reached + ' reached' : '';
     if (crossed) { now.classList.remove('pulse'); void now.offsetWidth; now.classList.add('pulse'); buzz([60, 40, 120]); }
   });
@@ -1851,15 +1852,15 @@ function renderTargetStats() {
     `<div class="bw-row"><label for="bw-input">Bodyweight</label>` +
     `<input class="weight-input" id="bw-input" type="number" inputmode="numeric" min="60" max="600" value="${bodyweight()}" onchange="setBodyweight(this.value)" onfocus="this.select()"> lb</div>` +
     `<div class="stat-tiles" style="grid-template-columns:1fr 1fr;margin-bottom:10px">` +
-    `<div class="stat-tile cut"><b>${atSolid}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>At solid</span></div>` +
-    `<div class="stat-tile cut"><b>${atStrong}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>At strong</span></div></div>` +
+    `<div class="stat-tile cut"><b>${atSolid}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>◆ At solid</span></div>` +
+    `<div class="stat-tile cut"><b>${atStrong}<small style="font-size:12px;color:var(--muted)"> / ${rows.length}</small></b><span>★ At strong</span></div></div>` +
     `<div class="tg-list">` + rows.map(r => {
       const t = r.t, pre = t.guess ? '~' : '';
       const a = t.solid ? Math.min(1, r.cur / t.solid) : 1;
       const b = Math.max(0, Math.min(1, (r.cur - t.solid) / (t.strong - t.solid || 1)));
       return `<div class="tg-row cut"><div class="tg-top"><div class="tg-name">${esc(r.name)}</div>` +
-        `<div class="tg-num"><b>${r.cur || '–'}</b>${r.next ? ' → ' + pre + r.next.v + ' ' + r.next.k : ' · strong ✓'}</div></div>` +
-        `<div class="tg-load">${esc(t.load)}${t.solid ? ' · solid ' + pre + t.solid : ''} · strong ${pre}${t.strong}</div>` +
+        `<div class="tg-num"><b>${r.cur || '–'}</b>${r.next ? ' → ' + TGT_ICON[r.next.k] + ' ' + pre + r.next.v : ' ★'}</div></div>` +
+        `<div class="tg-load">${esc(t.load)}${t.solid ? ' · ◆ solid ' + pre + t.solid : ''} · ★ strong ${pre}${t.strong}</div>` +
         `<div class="tg-bar">${t.solid ? `<div style="flex:${t.solid}"><i style="width:${(a * 100).toFixed(0)}%"></i></div>` : ''}` +
         `<div style="flex:${t.strong - t.solid}"><i style="width:${(b * 100).toFixed(0)}%"></i></div></div></div>`;
     }).join('') + `</div>`;
